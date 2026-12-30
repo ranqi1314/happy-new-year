@@ -1,12 +1,5 @@
 # 爱心留言板 · Heart Board
 
-> **💬 消息库 = 就是这个公开仓库的 Issue #1：<https://github.com/ranqi1314/heart-message-board/issues/1>**
-> 私聊页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
-
-<p align="center">
-  <a href="https://github.com/ranqi1314/heart-message-board/issues/1"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%231-ff5c8a?style=for-the-badge" width="520" alt="私聊室 Issue #1"></a>
-</p>
-
 > 一个零依赖、单文件的爱心留言墙。写下想说的话，让每一句都变成一颗心。
 
 打开即用，不需要安装、不需要服务器、不需要联网 —— 双击 `index.html` 就能开始写留言。
@@ -113,6 +106,13 @@ heart-message-board/
 - [ ] 留言配图与表情
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图
+
+> **💬 消息库 = 就是这个公开仓库的 Issue #1：<https://github.com/ranqi1314/heart-message-board/issues/1>**
+> 私聊页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
+
+<p align="center">
+  <a href="https://github.com/ranqi1314/heart-message-board/issues/1"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%231-ff5c8a?style=for-the-badge" width="520" alt="私聊室 Issue #1"></a>
+</p>
 
 ## ☕ 请我喝一杯咖啡
 

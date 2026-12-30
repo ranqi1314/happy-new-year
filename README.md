@@ -73,6 +73,8 @@ heart-message-board/
 ├── chat.html         # 私聊室：读仓库 Issue 评论当消息流
 ├── docs/preview.png  # 留言墙预览图
 ├── docs/chat-preview.png # 私聊室预览图
+├── docs/coffee-wechat.png # 打赏码（微信）
+├── docs/coffee-alipay.png # 打赏码（支付宝）
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -104,6 +106,16 @@ heart-message-board/
 - [ ] 留言配图与表情
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图
+
+## ☕ 请我喝一杯咖啡
+
+如果觉得项目可以的话请我喝一杯咖啡吧。
+
+<p align="center">
+  <img src="./docs/coffee-wechat.png" width="300" alt="微信支付">
+  &nbsp;&nbsp;&nbsp;
+  <img src="./docs/coffee-alipay.png" width="300" alt="支付宝">
+</p>
 
 ## 许可
 

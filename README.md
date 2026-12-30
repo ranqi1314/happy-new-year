@@ -4,9 +4,7 @@
 > 私聊页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
 
 <p align="center">
-  <a href="https://github.com/ranqi1314/heart-message-board/issues/1"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%231-ff5c8a?style=for-the-badge" alt="私聊室 Issue #1"></a>
-  <a href="https://ranqi1314.github.io/heart-message-board/chat.html"><img src="https://img.shields.io/badge/%E8%81%8A%E5%A4%A9%E9%A1%B5-chat.html-ff9dbb?style=for-the-badge" alt="聊天页"></a>
-  <a href="https://ranqi1314.github.io/heart-message-board/"><img src="https://img.shields.io/badge/%E7%95%99%E8%A8%80%E5%A2%99-%E5%9C%A8%E7%BA%BF%E7%89%88-2ea44f?style=for-the-badge" alt="在线留言墙"></a>
+  <a href="https://github.com/ranqi1314/heart-message-board/issues/1"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%231-ff5c8a?style=for-the-badge" width="520" alt="私聊室 Issue #1"></a>
 </p>
 
 > 一个零依赖、单文件的爱心留言墙。写下想说的话，让每一句都变成一颗心。

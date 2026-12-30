@@ -119,7 +119,7 @@ heart-message-board/
 > 如果觉得项目可以的话，请我喝一杯咖啡吧 ☕ —— 我常喝的那款，**88R**。
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1-88R-ff5c8a?style=for-the-badge" width="460" alt="一杯咖啡 88R">
+  <img src="https://img.shields.io/badge/%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1-88R-ff5c8a?style=for-the-badge" width="460" alt="88R">
 </p>
 
 <p align="center">

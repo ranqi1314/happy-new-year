@@ -116,10 +116,10 @@ heart-message-board/
 
 ## ☕ 请我喝一杯咖啡
 
-> 如果觉得项目可以的话，请我喝一杯 **88 元（88R）** 的咖啡吧 —— 一杯刚刚好，多了我不好意思收。
+> 如果觉得项目可以的话，请我喝一杯咖啡吧 ☕ —— 我常喝的那款，**88R**。
 
 <p align="center">
-  <img src="https://img.shields.io/badge/%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1-88%E5%85%83-ff5c8a?style=for-the-badge" width="460" alt="一杯咖啡 88 元">
+  <img src="https://img.shields.io/badge/%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1-88R-ff5c8a?style=for-the-badge" width="460" alt="一杯咖啡 88R">
 </p>
 
 <p align="center">

@@ -33,7 +33,7 @@
 GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat.html` 只负责把这段消息流渲染成聊天气泡，聊天内容一条都不存在页面里：
 
 - **页面**（GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
-- **消息库**（就是这个公开仓库的 Issue）：[Issue #1](https://github.com/ranqi1314/heart-message-board/issues/1)
+- **消息库**（就是这个公开仓库的 Issue）：[Issue #2](https://github.com/ranqi1314/heart-message-board/issues/2)
 
 ![私聊室预览](./docs/chat-preview.png)
 
@@ -107,11 +107,11 @@ heart-message-board/
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图
 
-> **💬 消息库 = 就是这个公开仓库的 Issue #1：<https://github.com/ranqi1314/heart-message-board/issues/1>**
+> **💬 消息库 = 就是这个公开仓库的 Issue #2：<https://github.com/ranqi1314/heart-message-board/issues/2>**
 > 私聊页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
 
 <p align="center">
-  <a href="https://github.com/ranqi1314/heart-message-board/issues/1"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%231-ff5c8a?style=for-the-badge" width="520" alt="私聊室 Issue #1"></a>
+  <a href="https://github.com/ranqi1314/heart-message-board/issues/2"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%232-ff5c8a?style=for-the-badge" width="520" alt="私聊室 Issue #2"></a>
 </p>
 
 ## ☕ 请我喝一杯咖啡

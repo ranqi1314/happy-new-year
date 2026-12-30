@@ -8,6 +8,8 @@
 ![单文件](https://img.shields.io/badge/single--file-index.html-ff5c8a)
 ![协议](https://img.shields.io/badge/license-MIT-blue)
 
+![界面预览](./docs/preview.png)
+
 ## 立即体验
 
 - 在线版（GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/>
@@ -37,7 +39,8 @@
 
 ```
 heart-message-board/
-├── index.html    # 全部页面：HTML + CSS + JS，无外部依赖
+├── index.html        # 全部页面：HTML + CSS + JS，无外部依赖
+├── docs/preview.png  # 界面预览图
 ├── README.md
 ├── LICENSE
 └── .gitignore

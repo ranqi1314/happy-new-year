@@ -114,9 +114,13 @@ heart-message-board/
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图
 
-## ☕ 请我喝一杯咖啡88R
+## ☕ 请我喝一杯咖啡
 
-如果觉得项目可以的话请我喝一杯咖啡吧。
+> 如果觉得项目可以的话，请我喝一杯 **88 元（88R）** 的咖啡吧 —— 一杯刚刚好，多了我不好意思收。
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%E4%B8%80%E6%9D%AF%E5%92%96%E5%95%A1-88%E5%85%83-ff5c8a?style=for-the-badge" width="460" alt="一杯咖啡 88 元">
+</p>
 
 <p align="center">
   <img src="./docs/coffee-wechat.png" width="300" alt="微信支付">

@@ -35,6 +35,8 @@
 - **页面**（公开，GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
 - **消息库**（私有，仅协作者可见）：`ranqi1314/heart-chat-data` → Issue #1
 
+![私聊室预览](./docs/chat-preview.png)
+
 每条消息 = 该 Issue 下的一条评论，所以：
 
 - 不去配置也能直接用 GitHub 网页在这个 Issue 里聊（只是要手动刷新）

@@ -26,33 +26,35 @@
 - **备份**：一键导出 `JSON` 备份，也可把备份导回来（按 id 去重合并）
 - **纯本地**：数据存在浏览器 `localStorage`，不联网、不上传、无埋点
 - **响应式**：手机、平板、桌面都能用；支持 `prefers-reduced-motion`
-- **私聊室**：`chat.html` 把 GitHub 私有仓库的 Issue 当聊天通道，两人一对一私聊
+- **私聊室**：`chat.html` 把这个仓库的 Issue 当聊天通道，两人一对一私聊
 
-## 私聊室（私有仓库版）
+## 私聊室（公开仓库 Issue 版）
 
-`chat.html` 不存任何聊天内容，只是 GitHub 私有仓库里一个 Issue 的"遥控器"：
+GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat.html` 只负责把这段消息流渲染成聊天气泡，聊天内容一条都不存在页面里：
 
-- **页面**（公开，GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
-- **消息库**（私有，仅协作者可见）：`ranqi1314/heart-chat-data` → Issue #1
+- **页面**（GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
+- **消息库**（就是这个公开仓库的 Issue）：[Issue #1](https://github.com/ranqi1314/heart-message-board/issues/1)
 
 ![私聊室预览](./docs/chat-preview.png)
 
 每条消息 = 该 Issue 下的一条评论，所以：
 
-- 不去配置也能直接用 GitHub 网页在这个 Issue 里聊（只是要手动刷新）
-- 配好后 15 秒自动拉新消息，支持撤回自己的消息、Enter 发送
-- 单条上限 4000 字，认证后 API 限额 5000 次/小时，轮询远用不满
+- 一行配置都不用，也能直接在 GitHub 网页那个 Issue 里聊（只是要手动刷新）
+- 配好令牌后 15 秒自动拉新消息，支持撤回自己的消息、Enter 发送
+- 填上「对方 GitHub 用户名」后，**别人在 Issue 里插话会被自动过滤**，只显示你们俩
+- 单条上限 4000 字，认证后 API 限额 5000 次/小时，15 秒轮询远用不满
 
 ### 三步配置
 
-1. 私有仓库 → Settings → Collaborators → 邀请对方 GitHub 账号，对方接受。
-2. 各自生成 **fine-grained token**（<https://github.com/settings/personal-access-tokens/new>），只授权 `heart-chat-data` 这 1 个仓库、只勾 **Issues: Read and Write**、建议 90 天过期。
-3. 打开 `chat.html`，填仓库名、Issue 编号、令牌，点「保存并连接」。令牌只存在**这台设备**的浏览器里，不上传、不写进仓库。
+1. 生成 **fine-grained token**（<https://github.com/settings/personal-access-tokens/new>）：Repository access 选 `Only select repositories` 勾上 `heart-message-board`，Permissions 只勾 **Issues: Read and Write**，建议 90 天过期。
+2. 对方用自己的 GitHub 账号重复第 1 步 —— 公开仓库的 Issue 谁都能评论，**不需要加协作者**，各自把令牌填进自己的浏览器。
+3. 打开 `chat.html`，填仓库名、Issue 编号、对方用户名、令牌，点「保存并连接」。令牌只存在**这台设备**的浏览器里，不上传、不写进仓库。
 
-### 隐私边界
+### 隐私边界（公开仓库要知道）
 
-- 私有仓库只有协作者能读，但仓库内容对 GitHub 平台侧是明文可见的，**不是端到端加密**。
-- 真要"连平台也看不到"，需要在前端加密后再提交（`WebCrypto` + 共享口令），当前版本还没做。
+- 公开仓库的 Issue **任何登录 GitHub 的人都能打开阅读**，保密性只靠"没人知道你用了哪个 Issue"。要真私密，把仓库框改成私有仓库名（如 `ranqi1314/heart-chat-data`，需把对方加成协作者），页面逻辑完全通用。
+- 任何 GitHub 用户都能往公开 Issue 里评论，所以务必填「对方用户名」做白名单过滤；发现刷屏可以直接在 Issue 里 Block/删评论。
+- 即便换成私有仓库，内容对 GitHub 平台侧也是明文可见，**不是端到端加密**；要"连平台也看不到"得在前端先加密（`WebCrypto` + 共享口令），当前版本没做。
 - 令牌只给单仓库 Issues 权限；一旦怀疑泄露，去 GitHub 撤销重发。
 
 ## 数据说明
@@ -68,8 +70,9 @@
 ```
 heart-message-board/
 ├── index.html        # 爱心留言墙：HTML + CSS + JS，无外部依赖
-├── chat.html         # 私聊室：读私有仓库 Issue 评论当消息流
-├── docs/preview.png  # 界面预览图
+├── chat.html         # 私聊室：读仓库 Issue 评论当消息流
+├── docs/preview.png  # 留言墙预览图
+├── docs/chat-preview.png # 私聊室预览图
 ├── README.md
 ├── LICENSE
 └── .gitignore

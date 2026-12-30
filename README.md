@@ -26,6 +26,32 @@
 - **备份**：一键导出 `JSON` 备份，也可把备份导回来（按 id 去重合并）
 - **纯本地**：数据存在浏览器 `localStorage`，不联网、不上传、无埋点
 - **响应式**：手机、平板、桌面都能用；支持 `prefers-reduced-motion`
+- **私聊室**：`chat.html` 把 GitHub 私有仓库的 Issue 当聊天通道，两人一对一私聊
+
+## 私聊室（私有仓库版）
+
+`chat.html` 不存任何聊天内容，只是 GitHub 私有仓库里一个 Issue 的"遥控器"：
+
+- **页面**（公开，GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
+- **消息库**（私有，仅协作者可见）：`ranqi1314/heart-chat-data` → Issue #1
+
+每条消息 = 该 Issue 下的一条评论，所以：
+
+- 不去配置也能直接用 GitHub 网页在这个 Issue 里聊（只是要手动刷新）
+- 配好后 15 秒自动拉新消息，支持撤回自己的消息、Enter 发送
+- 单条上限 4000 字，认证后 API 限额 5000 次/小时，轮询远用不满
+
+### 三步配置
+
+1. 私有仓库 → Settings → Collaborators → 邀请对方 GitHub 账号，对方接受。
+2. 各自生成 **fine-grained token**（<https://github.com/settings/personal-access-tokens/new>），只授权 `heart-chat-data` 这 1 个仓库、只勾 **Issues: Read and Write**、建议 90 天过期。
+3. 打开 `chat.html`，填仓库名、Issue 编号、令牌，点「保存并连接」。令牌只存在**这台设备**的浏览器里，不上传、不写进仓库。
+
+### 隐私边界
+
+- 私有仓库只有协作者能读，但仓库内容对 GitHub 平台侧是明文可见的，**不是端到端加密**。
+- 真要"连平台也看不到"，需要在前端加密后再提交（`WebCrypto` + 共享口令），当前版本还没做。
+- 令牌只给单仓库 Issues 权限；一旦怀疑泄露，去 GitHub 撤销重发。
 
 ## 数据说明
 
@@ -39,7 +65,8 @@
 
 ```
 heart-message-board/
-├── index.html        # 全部页面：HTML + CSS + JS，无外部依赖
+├── index.html        # 爱心留言墙：HTML + CSS + JS，无外部依赖
+├── chat.html         # 私聊室：读私有仓库 Issue 评论当消息流
 ├── docs/preview.png  # 界面预览图
 ├── README.md
 ├── LICENSE
@@ -67,6 +94,8 @@ heart-message-board/
 ## 路线图
 
 - [ ] 接入 Supabase / Firebase，实现真正的跨设备留言与匿名身份
+- [ ] 私聊室端到端加密（WebCrypto AES-GCM + 双方共享口令）
+- [ ] 私聊室改成 Server-Sent / 长轮询，做到秒回
 - [ ] 留言配图与表情
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图

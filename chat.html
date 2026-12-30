@@ -267,7 +267,7 @@
 
   var CFG_KEY = 'heartChat.cfg.v1';
   var API = 'https://api.github.com';
-  var POLL_MS = 15000;
+  var POLL_MS = 45000;
   var MAX_LEN = 4000;
 
   var state = {
@@ -277,7 +277,8 @@
     loading: false,
     polling: null,
     lastSeenId: 0,
-    hidden: 0
+    hidden: 0,
+    rateLimit: { remaining: null, reset: null }
   };
 
   function $(s) { return document.querySelector(s); }
@@ -332,6 +333,11 @@
       body: opts.body ? JSON.stringify(opts.body) : undefined,
       cache: 'no-store'
     }).then(function (res) {
+      // 读取限流头：X-RateLimit-Remaining / X-RateLimit-Reset
+      var remain = res.headers.get('X-RateLimit-Remaining');
+      var reset = res.headers.get('X-RateLimit-Reset');
+      if (remain !== null) state.rateLimit.remaining = parseInt(remain, 10);
+      if (reset !== null) state.rateLimit.reset = parseInt(reset, 10);
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
@@ -339,6 +345,7 @@
           var err = new Error((data && data.message) || ('HTTP ' + res.status));
           err.status = res.status;
           err.payload = data;
+          err.rateLimit = { remaining: state.rateLimit.remaining, reset: state.rateLimit.reset };
           throw err;
         }
         return data;
@@ -346,10 +353,38 @@
     });
   }
 
+  function fmtResetTime(ts) {
+    if (!ts) return '';
+    var d = new Date(ts * 1000);
+    var h = ('0' + d.getHours()).slice(-2);
+    var m = ('0' + d.getMinutes()).slice(-2);
+    return h + ':' + m;
+  }
+
   function explainError(err) {
     if (!err) return '未知错误';
-    if (err.status === 401) return '令牌无效或已过期';
-    if (err.status === 403) return '没有权限或被限流（等 1 小时再试）';
+    var body = (err.payload && err.payload.message) || err.message || '';
+    var bodyLower = String(body).toLowerCase();
+    if (err.status === 401) return '令牌无效或已过期，请重新生成';
+    if (err.status === 403) {
+      // 真限流：剩余额度为 0，或返回文案带 rate limit / rate limit exceeded
+      var isRateLimited = (state.rateLimit.remaining === 0) ||
+        bodyLower.indexOf('rate limit') >= 0 ||
+        bodyLower.indexOf('exceeded') >= 0;
+      if (isRateLimited) {
+        var resetTip = state.rateLimit.reset ? ('，约 ' + fmtResetTime(state.rateLimit.reset) + ' 恢复') : '，等 1 小时再试';
+        return 'API 调用已达限流' + resetTip;
+      }
+      // 令牌权限不足：Issues 读写权限没勾 / 仓库没授权
+      if (bodyLower.indexOf('not accessible') >= 0 ||
+          bodyLower.indexOf('issues') >= 0 ||
+          bodyLower.indexOf('permission') >= 0 ||
+          bodyLower.indexOf('resource') >= 0) {
+        return '令牌没有 Issues 读写权限，请检查令牌仓库范围和 Issues: Read and Write 权限';
+      }
+      // 其余 403：可能被风控或仓库禁止评论
+      return '被拒绝访问（403）：可能是风控拦截或仓库禁止评论，请稍后再试';
+    }
     if (err.status === 404) return '仓库 / Issue 不存在，或令牌没有这个仓库的权限';
     if (err.status === 422) return '内容有问题（可能太长或被限制）';
     if (err.status === 0 || err.message === 'Failed to fetch') return '网络不通，无法访问 GitHub';
@@ -430,9 +465,21 @@
   }
 
   /* ---------- 拉消息 ---------- */
+  function isRateLimitedErr(err) {
+    if (err.status !== 403) return false;
+    var body = String((err.payload && err.payload.message) || err.message || '').toLowerCase();
+    return state.rateLimit.remaining === 0 ||
+      body.indexOf('rate limit') >= 0 || body.indexOf('exceeded') >= 0;
+  }
+
   function fetchComments(silent) {
     if (!state.cfg) return Promise.resolve();
     if (state.loading) return Promise.resolve();
+    // 限流剩余额度极低时，暂停自动轮询，避免继续撞墙
+    if (state.rateLimit.remaining !== null && state.rateLimit.remaining <= 1) {
+      if (!silent) setConn('wait', '额度将尽，暂停同步');
+      return Promise.resolve();
+    }
     state.loading = true;
     if (!silent) setConn('wait', '同步中…');
 
@@ -466,6 +513,8 @@
       .catch(function (err) {
         setConn('err', explainError(err));
         if (!silent) toast(explainError(err));
+        // 真限流：停掉自动轮询，等额度恢复后手动点刷新
+        if (isRateLimitedErr(err)) stopPolling();
       })
       .then(function () { state.loading = false; });
   }

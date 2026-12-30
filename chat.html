@@ -209,11 +209,11 @@
 
   <section class="setup" id="setup">
     <h2>连接你的私聊室</h2>
-    <p class="lead">消息存在你自己 GitHub 的<b>私有仓库</b>里，页面上不保存任何聊天内容，只有被邀请的协作者能看到。</p>
+    <p class="lead">消息存成 GitHub 仓库里某个 <b>Issue 的评论</b>，页面本身不留任何聊天内容。默认用<b>公开仓库</b>，省掉建私有仓库和拉协作者；想真私密就把仓库换成<b>私有仓库</b>。</p>
 
     <div class="field">
-      <label for="fRepo">私有仓库（owner/repo）</label>
-      <input id="fRepo" type="text" placeholder="ranqi1314/heart-chat-data" autocomplete="off" spellcheck="false">
+      <label for="fRepo">仓库（owner/repo）</label>
+      <input id="fRepo" type="text" placeholder="ranqi1314/heart-message-board" autocomplete="off" spellcheck="false">
     </div>
     <div class="row2">
       <div class="field">
@@ -226,6 +226,10 @@
       </div>
     </div>
     <div class="field">
+      <label for="fPeer">对方 GitHub 用户名（填了只显示双方消息）</label>
+      <input id="fPeer" type="text" placeholder="例如 xiaoming，留空则显示全部" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
       <label for="fToken">访问令牌（fine-grained PAT，只勾 Issues: Read and Write）</label>
       <input id="fToken" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
     </div>
@@ -235,9 +239,9 @@
     <div class="help">
       <h3>三步准备好</h3>
       <ol>
-        <li>让对方成为该私有仓库的协作者：仓库 → Settings → Collaborators → 邀请对方账号。</li>
-        <li>各自生成令牌：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token</a>，只授权这 1 个仓库、只勾 <b>Issues: Read and Write</b>，90 天过期。</li>
-        <li>把仓库、Issue 编号、令牌填进来点连接。令牌只存在这台设备的浏览器里。</li>
+        <li>生成令牌：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained token</a> → Repository access 选 <b>Only select repositories</b> 勾上这个仓库 → Permissions 只勾 <b>Issues: Read and Write</b>，建议 90 天过期。</li>
+        <li>对方用<b>他自己的 GitHub 账号</b>重复第 1 步（公开仓库的 Issue 谁都能评论，不用加协作者），各自把令牌填进自己的浏览器。</li>
+        <li>在"对方 GitHub 用户名"填上对方账号，别人在 Issue 里插话会被过滤掉；令牌只存在这台设备的浏览器里。</li>
       </ol>
     </div>
   </section>
@@ -246,7 +250,7 @@
   <div class="empty-state" id="emptyState">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#ff9dbb" stroke-width="1.4" d="M12 20.6S5 16 3.2 12C1.7 8.5 3.3 5.4 6.4 5.4c2 0 3.4 1.2 4.1 2.4.7-1.2 2.1-2.4 4.1-2.4 3.1 0 4.7 3.1 3.2 6.6C19 16 12 20.6 12 20.6Z"/></svg>
     <p>还没有消息</p>
-    <small>说第一句话吧，只有你们两个人看得到</small>
+    <small>说第一句话吧，消息会存成 Issue 里的评论</small>
   </div>
 
   <footer class="composer">
@@ -272,7 +276,8 @@
     messages: [],
     loading: false,
     polling: null,
-    lastSeenId: 0
+    lastSeenId: 0,
+    hidden: 0
   };
 
   function $(s) { return document.querySelector(s); }
@@ -433,7 +438,7 @@
 
     return api(base() + '/comments?per_page=100&sort=created&direction=asc')
       .then(function (data) {
-        var arr = (data || []).map(function (c) {
+        var raw = (data || []).map(function (c) {
           return {
             id: String(c.id),
             body: c.body || '',
@@ -443,11 +448,17 @@
             deleted: false
           };
         });
+        var allow = [String(state.login || '').toLowerCase()];
+        if (state.cfg.peer) allow.push(String(state.cfg.peer).replace(/^@/, '').toLowerCase());
+        var arr = state.cfg.peer ? raw.filter(function (m) {
+          return allow.indexOf(String(m.login).toLowerCase()) >= 0;
+        }) : raw;
+        state.hidden = raw.length - arr.length;
         var hadNew = arr.length > state.messages.filter(function (m) { return !m.pending; }).length;
         state.messages = arr;
         render();
-        setConn('ok', '已连接 @' + state.login);
-        if (hadNew && !silent) {
+        setConn('ok', state.hidden > 0 ? ('已连接 @' + state.login + ' · 隐藏 ' + state.hidden + ' 条') : ('已连接 @' + state.login));
+        if (hadNew && !silent && state.hidden === 0) {
           var last = arr[arr.length - 1];
           if (last && last.login !== state.login) toast('收到一条新消息');
         }
@@ -477,12 +488,14 @@
     var issue = $('#fIssue').value.trim();
     var token = $('#fToken').value.trim();
     var me = $('#fMe').value.trim();
+    var peer = $('#fPeer').value.trim().replace(/^@/, '');
 
     if (!/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(repo)) { toast('仓库要写成 owner/repo 的形式'); return; }
     if (!/^\d+$/.test(issue)) { toast('Issue 编号要是数字'); return; }
+    if (peer && !/^[A-Za-z0-9-]+$/.test(peer)) { toast('对方用户名只填 GitHub 登录名，别带空格或中文'); return; }
     if (!token) { toast('请填写访问令牌'); return; }
 
-    state.cfg = { repo: repo, issue: issue, token: token, me: me };
+    state.cfg = { repo: repo, issue: issue, token: token, me: me, peer: peer };
     $('#connectBtn').disabled = true;
     setConn('wait', '正在验证令牌…');
 
@@ -559,7 +572,6 @@
   function recall(id) {
     var m = state.messages.filter(function (x) { return x.id === id; })[0];
     if (!m || m.pending) return;
-    if (!window.confirm('撤回这条消息？')) return;
     api(repoBase() + '/issues/comments/' + id, { method: 'DELETE' })
       .then(function () {
         state.messages = state.messages.filter(function (x) { return x.id !== id; });
@@ -611,7 +623,18 @@
   });
   $('#thread').addEventListener('click', function (e) {
     var b = e.target.closest('[data-recall]');
-    if (b) recall(b.getAttribute('data-recall'));
+    if (!b) return;
+    if (b.getAttribute('data-armed') === '1') {
+      b.removeAttribute('data-armed');
+      b.textContent = '撤回';
+      recall(b.getAttribute('data-recall'));
+      return;
+    }
+    b.setAttribute('data-armed', '1');
+    b.textContent = '再点一次确认';
+    setTimeout(function () {
+      if (b.isConnected) { b.removeAttribute('data-armed'); b.textContent = '撤回'; }
+    }, 3000);
   });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && state.cfg) fetchComments(true);
@@ -627,6 +650,7 @@
     $('#fIssue').value = cfg.issue;
     $('#fToken').value = cfg.token;
     $('#fMe').value = cfg.me || '';
+    $('#fPeer').value = cfg.peer || '';
     setConn('wait', '正在连接…');
     api('/user').then(function (u) {
       state.login = u.login;
@@ -638,8 +662,9 @@
       setConn('err', explainError(err) + '，请重新填写');
     });
   } else {
-    $('#fRepo').value = 'ranqi1314/heart-chat-data';
+    $('#fRepo').value = 'ranqi1314/heart-message-board';
     $('#fIssue').value = '1';
+    $('#fPeer').value = '';
     setConn('', '未连接');
   }
 })();

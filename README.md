@@ -116,10 +116,10 @@ heart-message-board/
 
 ## ☕ 请我喝一杯咖啡
 
-> 如果觉得项目可以的话，请我喝一杯咖啡吧 ☕ —— 我常喝的那款，**88R**。
+> 如果觉得项目可以的话，请我喝一杯咖啡吧 ☕ —— 我常喝的那款，**99.99R**。
 
 <p align="center">
-  <img src="https://img.shields.io/badge/88R-ff5c8a?style=for-the-badge" width="320" alt="88R">
+  <img src="https://img.shields.io/badge/99.99R-ff5c8a?style=for-the-badge" width="320" alt="99.99R">
 </p>
 
 <p align="center">

@@ -26,16 +26,16 @@
 - **备份**：一键导出 `JSON` 备份，也可把备份导回来（按 id 去重合并）
 - **纯本地**：数据存在浏览器 `localStorage`，不联网、不上传、无埋点
 - **响应式**：手机、平板、桌面都能用；支持 `prefers-reduced-motion`
-- **私聊室**：`chat.html` 把这个仓库的 Issue 当聊天通道，两人一对一私聊
+- **新年快乐留言**：`chat.html` 把这个仓库的 Issue 当留言通道，每条评论就是一条消息
 
-## 私聊室（公开仓库 Issue 版）
+## 新年快乐留言（公开仓库 Issue 版）
 
 GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat.html` 只负责把这段消息流渲染成聊天气泡，聊天内容一条都不存在页面里：
 
 - **页面**（GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
-- **消息库**（就是这个公开仓库的 Issue）：[Issue #2](https://github.com/ranqi1314/heart-message-board/issues/2)
+- **消息库**（就是这个公开仓库的 Issue）：[Issue #3](https://github.com/ranqi1314/heart-message-board/issues/3)
 
-![私聊室预览](./docs/chat-preview.png)
+![新年快乐留言预览](./docs/chat-preview.png)
 
 每条消息 = 该 Issue 下的一条评论，所以：
 
@@ -70,9 +70,9 @@ GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat
 ```
 heart-message-board/
 ├── index.html        # 爱心留言墙：HTML + CSS + JS，无外部依赖
-├── chat.html         # 私聊室：读仓库 Issue 评论当消息流
+├── chat.html         # 新年快乐留言：读仓库 Issue 评论当消息流
 ├── docs/preview.png  # 留言墙预览图
-├── docs/chat-preview.png # 私聊室预览图
+├── docs/chat-preview.png # 新年快乐留言预览图
 ├── docs/coffee-wechat.png # 打赏码（微信）
 ├── docs/coffee-alipay.png # 打赏码（支付宝）
 ├── README.md
@@ -101,17 +101,17 @@ heart-message-board/
 ## 路线图
 
 - [ ] 接入 Supabase / Firebase，实现真正的跨设备留言与匿名身份
-- [ ] 私聊室端到端加密（WebCrypto AES-GCM + 双方共享口令）
-- [ ] 私聊室改成 Server-Sent / 长轮询，做到秒回
+- [ ] 留言通道端到端加密（WebCrypto AES-GCM + 双方共享口令）
+- [ ] 留言通道改成 Server-Sent / 长轮询，做到秒回
 - [ ] 留言配图与表情
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图
 
-> **💬 消息库 = 就是这个公开仓库的 Issue #2：<https://github.com/ranqi1314/heart-message-board/issues/2>**
-> 私聊页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
+> **🧧 消息库 = 就是这个公开仓库的 Issue #3：<https://github.com/ranqi1314/heart-message-board/issues/3>**
+> 留言页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
 
 <p align="center">
-  <a href="https://github.com/ranqi1314/heart-message-board/issues/2"><img src="https://img.shields.io/badge/%E7%A7%81%E8%81%8A%E5%AE%A4-Issue%20%232-ff5c8a?style=for-the-badge" width="520" alt="私聊室 Issue #2"></a>
+  <a href="https://github.com/ranqi1314/heart-message-board/issues/3"><img src="https://img.shields.io/badge/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90-Issue%20%233-ff5c8a?style=for-the-badge" width="520" alt="新年快乐 Issue #3"></a>
 </p>
 
 ## ☕ 请我喝一杯咖啡

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>私聊室 · 爱心留言板</title>
+<title>新年快乐 · 爱心留言板</title>
 <meta name="theme-color" content="#ff5c8a">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff5c8a' d='M12 21S4.5 16.1 2.5 11.8C.8 8.1 2.6 4.5 6 4.5c2.1 0 3.6 1.2 4.4 2.4.8-1.2 2.3-2.4 4.4-2.4 3.4 0 5.2 3.6 3.5 7.3C19.5 16.1 12 21 12 21z'/%3E%3C/svg%3E">
@@ -49,8 +49,16 @@
     display:flex;align-items:center;gap:10px;
     padding:14px 4px 12px;flex:none;
   }
-  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:.04em}
-  .brand svg{width:20px;height:20px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.06em}
+  .brand svg{width:22px;height:22px}
+  .brand .title{
+    background:linear-gradient(135deg,#ff4d7d 8%,#ff7a59 52%,#ffa94d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 12px rgba(255,77,125,.28);
+    animation:brandGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes brandGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}
+  @media (prefers-reduced-motion:reduce){.brand .title{animation:none}}
   .conn{
     display:flex;align-items:center;gap:6px;
     margin-left:auto;padding:5px 11px;border-radius:999px;
@@ -196,7 +204,7 @@
   <header class="bar">
     <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff5c8a" d="M12 21S4.5 16.1 2.5 11.8C.8 8.1 2.6 4.5 6 4.5c2.1 0 3.6 1.2 4.4 2.4.8-1.2 2.3-2.4 4.4-2.4 3.4 0 5.2 3.6 3.5 7.3C19.5 16.1 12 21 12 21z"/></svg>
-      私聊室
+      <span class="title">🎊 新年快乐</span>
     </div>
     <div class="conn" id="conn"><span class="dot"></span><span class="txt" id="connText">未连接</span></div>
     <button class="icon-btn" id="refreshBtn" title="刷新消息" aria-label="刷新消息">
@@ -208,7 +216,7 @@
   </header>
 
   <section class="setup" id="setup">
-    <h2>连接你的私聊室</h2>
+    <h2>连接你的新年留言</h2>
     <p class="lead">消息存成 GitHub 仓库里某个 <b>Issue 的评论</b>，页面本身不留任何聊天内容。默认连的就是本项目的<b>公开仓库</b>，填个令牌就能聊。</p>
 
     <div class="field">
@@ -218,7 +226,7 @@
     <div class="row2">
       <div class="field">
         <label for="fIssue">Issue 编号</label>
-        <input id="fIssue" type="text" inputmode="numeric" placeholder="2" autocomplete="off">
+        <input id="fIssue" type="text" inputmode="numeric" placeholder="3" autocomplete="off">
       </div>
       <div class="field">
         <label for="fMe">我的昵称（可留空）</label>
@@ -712,7 +720,7 @@
     });
   } else {
     $('#fRepo').value = 'ranqi1314/heart-message-board';
-    $('#fIssue').value = '2';
+    $('#fIssue').value = '3';
     $('#fPeer').value = '';
     setConn('', '未连接');
   }

@@ -116,11 +116,7 @@ heart-message-board/
 
 ## ☕ 请我喝一杯咖啡
 
-> 如果觉得项目可以的话，请我喝一杯咖啡吧 ☕ —— 我常喝的那款，**99.99R**。
-
-<p align="center">
-  <img src="https://img.shields.io/badge/99.99R-ff5c8a?style=for-the-badge" width="320" alt="99.99R">
-</p>
+> 如果觉得项目可以的话，请我喝一杯咖啡吧 ☕ —— 我常喝的那款，。
 
 <p align="center">
   <img src="./docs/coffee-wechat.png" width="300" alt="微信支付">

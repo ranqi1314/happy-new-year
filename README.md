@@ -12,7 +12,7 @@
 
 ## 立即体验
 
-- 在线版（GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/>
+- 在线版（GitHub Pages）：<https://ranqi1314.github.io/happy-new-year/>
 - 本地版：下载本仓库，双击 `index.html`
 
 ## 功能
@@ -32,8 +32,8 @@
 
 GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat.html` 只负责把这段消息流渲染成聊天气泡，聊天内容一条都不存在页面里：
 
-- **页面**（GitHub Pages）：<https://ranqi1314.github.io/heart-message-board/chat.html>
-- **消息库**（就是这个公开仓库的 Issue）：[Issue #3](https://github.com/ranqi1314/heart-message-board/issues/3)
+- **页面**（GitHub Pages）：<https://ranqi1314.github.io/happy-new-year/chat.html>
+- **消息库**（就是这个公开仓库的 Issue）：[Issue #1](https://github.com/ranqi1314/happy-new-year/issues/1)
 
 ![新年快乐留言预览](./docs/chat-preview.png)
 
@@ -46,7 +46,7 @@ GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat
 
 ### 三步配置
 
-1. 生成 **fine-grained token**（<https://github.com/settings/personal-access-tokens/new>）：Repository access 选 `Only select repositories` 勾上 `heart-message-board`，Permissions 只勾 **Issues: Read and Write**，建议 90 天过期。
+1. 生成 **fine-grained token**（<https://github.com/settings/personal-access-tokens/new>）：Repository access 选 `Only select repositories` 勾上 `happy-new-year`，Permissions 只勾 **Issues: Read and Write**，建议 90 天过期。
 2. 对方用自己的 GitHub 账号重复第 1 步 —— 公开仓库的 Issue 谁都能评论，**不需要加协作者**，各自把令牌填进自己的浏览器。
 3. 打开 `chat.html`，填仓库名、Issue 编号、对方用户名、令牌，点「保存并连接」。令牌只存在**这台设备**的浏览器里，不上传、不写进仓库。
 
@@ -68,7 +68,7 @@ GitHub 没有私信功能，但 **Issue 的评论区可以当消息流**。`chat
 ## 目录结构
 
 ```
-heart-message-board/
+happy-new-year/
 ├── index.html        # 爱心留言墙：HTML + CSS + JS，无外部依赖
 ├── chat.html         # 新年快乐留言：读仓库 Issue 评论当消息流
 ├── docs/preview.png  # 留言墙预览图
@@ -86,7 +86,7 @@ heart-message-board/
 
 1. 仓库 → Settings → Pages
 2. Source 选择 `Deploy from a branch`，分支 `main`，目录 `/ (root)`
-3. 保存后访问 `https://<用户名>.github.io/heart-message-board/`
+3. 保存后访问 `https://<用户名>.github.io/happy-new-year/`
 
 ## 自定义
 
@@ -107,11 +107,11 @@ heart-message-board/
 - [ ] 单条留言生成分享卡片
 - [ ] 导出为图片长图
 
-> **🧧 消息库 = 就是这个公开仓库的 Issue #3：<https://github.com/ranqi1314/heart-message-board/issues/3>**
+> **🧧 消息库 = 就是这个公开仓库的 Issue #1：<https://github.com/ranqi1314/happy-new-year/issues/1>**
 > 留言页 `chat.html` 读写的全部消息都在这一个 Issue 里，点进去就能看、能直接评论。
 
 <p align="center">
-  <a href="https://github.com/ranqi1314/heart-message-board/issues/3"><img src="https://img.shields.io/badge/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90-Issue%20%233-ff5c8a?style=for-the-badge" width="520" alt="新年快乐 Issue #3"></a>
+  <a href="https://github.com/ranqi1314/happy-new-year/issues/1"><img src="https://img.shields.io/badge/%E6%96%B0%E5%B9%B4%E5%BF%AB%E4%B9%90-Issue%20%231-ff5c8a?style=for-the-badge" width="520" alt="新年快乐 Issue #1"></a>
 </p>
 
 ## ☕ 请我喝一杯咖啡
